@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>R.C's OS | Nexus Edition</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --primary: #ff3333;
+            --primary-glow: rgba(255, 51, 51, 0.4);
+            --bg-dark: #020202;
+            --glass: rgba(255, 255, 255, 0.02);
+            --glass-border: rgba(255, 255, 255, 0.06);
+            --glass-hover: rgba(255, 255, 255, 0.1);
+            --text-main: #f0f0f0;
+            --text-muted: #555;
+            --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * { box-sizing: border-box; cursor: default; }
+        
+        body {
+            background-color: var(--bg-dark);
+            background-image: 
+                radial-gradient(circle at 2% 2%, rgba(255, 51, 51, 0.1) 0%, transparent 20%),
+                radial-gradient(circle at 98% 98%, rgba(255, 51, 51, 0.05) 0%, transparent 20%);
+            color: var(--text-main);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            margin: 0; 
+            min-height: 100vh; 
+            display: flex; 
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: 320px 1fr 320px;
+            flex-grow: 1;
+            padding: 20px;
+            gap: 20px;
+            max-width: 1600px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .sidebar { display: flex; flex-direction: column; gap: 20px; }
+
+        .card {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 20px;
+            backdrop-filter: blur(20px);
+            transition: var(--transition);
+        }
+        
+        .card-header {
+            font-size: 0.6rem; font-weight: 800; color: var(--primary);
+            letter-spacing: 2px; margin-bottom: 15px; display: flex; align-items: center; gap: 8px;
+        }
+
+        .news-feed {
+            display: flex; flex-direction: column; gap: 12px;
+            max-height: 300px; overflow-y: auto; padding-right: 5px;
+        }
+        .news-feed::-webkit-scrollbar { width: 3px; }
+        .news-feed::-webkit-scrollbar-thumb { background: var(--glass-border); border-radius: 10px; }
+        
+        .news-item {
+            text-decoration: none; color: #999; font-size: 0.75rem;
+            line-height: 1.4; padding-bottom: 8px; border-bottom: 1px solid rgba(255,255,255,0.03);
+            display: block; transition: var(--transition);
+        }
+        .news-item:hover { color: #fff; transform: translateX(3px); }
+
+        .main-content { 
+            display: flex; 
+            flex-direction: column; 
+            justify-content: center; 
+            align-items: center; 
+            order: 1;
+        }
+
+        #clock { 
+            font-size: 0.8rem; 
+            color: var(--primary); 
+            font-weight: 700; 
+            letter-spacing: 10px; 
+            margin-bottom: -10px; 
+            text-align: center;
+        }
+
+        .logo { 
+            font-size: clamp(5rem, 15vw, 10rem);
+            font-weight: 800; 
+            letter-spacing: -5px; 
+            margin: 10px 0;
+            background: linear-gradient(180deg, #fff 0%, #444 100%);
+            -webkit-background-clip: text; 
+            -webkit-text-fill-color: transparent;
+            text-align: center;
+        }
+
+        .search-box {
+            background: var(--glass); border: 1px solid var(--glass-border);
+            padding: 12px 25px; border-radius: 50px; 
+            width: 100%; 
+            max-width: 400px; 
+            margin-bottom: 20px;
+            display: flex; align-items: center; gap: 15px;
+            transition: var(--transition);
+        }
+        .search-box:focus-within { border-color: var(--primary); box-shadow: 0 0 30px var(--primary-glow); }
+        .search-box input { background: transparent; border: none; color: #fff; outline: none; width: 100%; font-size: 16px; }
+
+        .radius-link {
+            text-decoration: none; 
+            color: #666; 
+            font-size: 0.75rem; 
+            display: flex; 
+            align-items: center; 
+            gap: 10px;
+            transition: var(--transition);
+        }
+        .radius-link:hover { color: var(--primary); transform: translateX(5px); }
+
+        @media (max-width: 1100px) {
+            body { overflow-y: auto; }
+            .container { grid-template-columns: 1fr; padding: 15px; gap: 15px; }
+            .sidebar { order: 2; }
+            .main-content { order: 1; padding: 40px 0; }
+            .logo { letter-spacing: -2px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <aside class="sidebar">
+            <div class="card">
+                <div class="card-header"><i data-lucide="rss"></i> GLOBAL HEADLINES</div>
+                <div class="news-feed" id="news-container">
+                    <span class="news-item">Carregando feed...</span>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <form action="https://google.com/search" class="search-box">
+                <i data-lucide="search" size="18" style="color: #444"></i>
+                <input type="text" name="q" placeholder="Command center search..." autocomplete="off">
+            </form>
+            
+            <div id="clock">00:00:00</div>
+            <h1 class="logo"><span style="color: var(--primary); -webkit-text-fill-color: var(--primary);">R.</span>C</h1>
+            <div style="color: var(--text-muted); font-size: 0.6rem; letter-spacing: 5px; font-weight: 600; text-align: center;">NEXUS SYSTEM v5.0</div>
+        </main>
+
+        <aside class="sidebar">
+            <div class="card">
+                <div class="card-header"><i data-lucide="edit-3"></i> SCRATCHPAD</div>
+                <textarea id="notes" style="background:transparent; border:none; color:#777; width:100%; height:120px; resize:none; outline:none; font-family:inherit; font-size:0.8rem;" placeholder="Write something..."></textarea>
+            </div>
+
+            <div class="card" style="display: grid; gap: 10px;">
+                <div class="card-header"><i data-lucide="external-link"></i> FAST RADIUS</div>
+                <a href="https://youtube.com" target="_blank" class="radius-link"><i data-lucide="play" size="14"></i> YouTube</a>
+                <a href="https://twitch.tv" target="_blank" class="radius-link"><i data-lucide="twitch" size="14"></i> Twitch</a>
+                <a href="https://roblox.com" target="_blank" class="radius-link"><i data-lucide="gamepad-2" size="14"></i> Roblox</a>
+                <a href="https://github.com" target="_blank" class="radius-link"><i data-lucide="github" size="14"></i> GitHub</a>
+                <a href="https://discord.com" target="_blank" class="radius-link"><i data-lucide="message-square" size="14"></i> Discord</a>
+            </div>
+        </aside>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        function updateClock() {
+            const now = new Date();
+            document.getElementById('clock').innerText = now.toLocaleTimeString('pt-BR', {hour12: false});
+        }
+        setInterval(updateClock, 1000); updateClock();
+
+        const notes = document.getElementById('notes');
+        notes.value = localStorage.getItem('rc_nexus_notes') || "";
+        notes.oninput = () => localStorage.setItem('rc_nexus_notes', notes.value);
+
+        async function fetchNews() {
+            const container = document.getElementById('news-container');
+            try {
+                const news = [
+                    {t: "SpaceX vertical landing technology reaches new milestone.", url: "#"},
+                    {t: "AI models show 40% improvement in logical reasoning.", url: "#"},
+                    {t: "Global semiconductor production stabilizes in Q1.", url: "#"},
+                    {t: "New quantum computing chips operate at room temperature.", url: "#"},
+                    {t: "Cybersecurity firm detects major zero-day exploit.", url: "#"}
+                ];
+                container.innerHTML = news.map(n => `<a href="${n.url}" target="_blank" class="news-item">${n.t}</a>`).join('');
+            } catch (e) {
+                container.innerHTML = '<span class="news-item">Unable to sync headlines.</span>';
+            }
+        }
+        fetchNews();
+        setInterval(fetchNews, 3600000);
+    </script>
+</body>
+</html>
